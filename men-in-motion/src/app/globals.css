@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------
+   Men in Motion design tokens
+   Charcoal base, warm white type, one restrained lime accent.
+---------------------------------------------------------------- */
+@theme {
+  --color-ink: #0d0e0d;          /* primary background */
+  --color-ink-2: #151715;        /* secondary background */
+  --color-ink-3: #1c1f1c;        /* raised surface */
+  --color-line: #2a2d2a;         /* borders */
+  --color-line-2: #3a3e3a;
+  --color-bone: #f2efe8;         /* primary text, warm white */
+  --color-mute: #a09f97;         /* secondary text */
+  --color-mute-2: #74746d;       /* tertiary / labels */
+  --color-lime: #c6d66c;         /* accent */
+  --color-lime-2: #d6e48a;       /* accent hover */
+  --color-danger: #e58a76;
+
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--color-lime); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-lime); outline-offset: 3px; border-radius: 2px; }
+  h1, h2, h3, h4 { font-family: var(--font-display); text-wrap: balance; }
+  p { text-wrap: pretty; }
+  [id] { scroll-margin-top: 96px; }
+}
+
+@layer components {
+  .container-x { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: 20px; }
+  @media (min-width: 640px) { .container-x { padding-inline: 32px; } }
+  @media (min-width: 1024px) { .container-x { padding-inline: 48px; } }
+
+  .display-xl { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.75rem, 7.2vw, 6.75rem); line-height: 0.96; letter-spacing: -0.035em; }
+  .display-lg { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.25rem, 4.8vw, 4.25rem); line-height: 1.02; letter-spacing: -0.03em; }
+  .display-md { font-family: var(--font-display); font-weight: 650; font-size: clamp(1.75rem, 3vw, 2.625rem); line-height: 1.08; letter-spacing: -0.025em; }
+  .eyebrow { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-mute); }
+  .lede { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.6; color: var(--color-mute); }
+
+  /* Subtle grain-free texture used behind image fallbacks */
+  .hatch {
+    background-color: var(--color-ink-2);
+    background-image: repeating-linear-gradient(135deg, rgba(242,239,232,0.035) 0 1px, transparent 1px 14px);
+  }
+}
+
+/* Reveal on scroll: content is visible by default; JS opts elements in. */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
