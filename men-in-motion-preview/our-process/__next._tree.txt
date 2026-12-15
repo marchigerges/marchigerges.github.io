@@ -1,0 +1,7 @@
+:HL["/men-in-motion-preview/_next/static/chunks/3l37agqmx7lvg.css","style"]
+:HL["/men-in-motion-preview/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/men-in-motion-preview/_next/static/media/82450a180bcad83c-s.p.0p-wng2nn8o-p.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/men-in-motion-preview/images/logo-light.png","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"our-process","h":96,"c":"$Q2"}]]
+0:{"b":"WXBGt3-baMRZ2sQwDt2Lv","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
